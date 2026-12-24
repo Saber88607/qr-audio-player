@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجموعه صوتی بی‌کلام</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .player {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .now-playing {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .track-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      margin-bottom: 14px;
+    }
+    .time {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 36px;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.14);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: rgba(148, 163, 184, 0.26); }
+    .btn:active { transform: scale(0.94); }
+    .btn-main {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    }
+    .btn-main:hover { background: linear-gradient(135deg, #7dd3fc, var(--accent-dark)); }
+    .status-hint {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+    .playlist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .playlist li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .playlist li:hover { background: var(--card-hover); }
+    .playlist li.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .playlist li.active .num {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .item-name { font-size: 14px; font-weight: 500; }
+    .item-tag { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="player">
+    <header class="header">
+      <div class="badge">پخش پشت سر هم خودکار</div>
+      <h1>مجموعه صوتی بی‌کلام</h1>
+      <p class="subtitle">۳ قطعه موسیقی آرام برای تست QR کد دائمی</p>
+    </header>
+
+    <section class="now-playing">
+      <div id="trackTitle" class="track-title">۱. پیانوی آرام</div>
+      <div class="progress-wrap">
+        <span id="curTime" class="time">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" />
+        <span id="durTime" class="time">0:16</span>
+      </div>
+      <div class="controls">
+        <button id="nextBtn" class="btn" title="قطعه بعدی">⏮</button>
+        <button id="playBtn" class="btn btn-main" title="پخش / توقف">▶</button>
+        <button id="prevBtn" class="btn" title="قطعه قبلی">⏭</button>
+      </div>
+      <div id="statusHint" class="status-hint"></div>
+    </section>
+
+    <ul id="playlist" class="playlist"></ul>
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <script>
+    const tracks = [
+      { title: "پیانوی آرام", tag: "بی‌کلام • ۰:۱۶", src: "./01-calm-piano.mp3" },
+      { title: "ملودی گیتار آکوستیک", tag: "بی‌کلام • ۰:۱۶", src: "./02-acoustic-guitar.mp3" },
+      { title: "آمبینت آرامش‌بخش", tag: "بی‌کلام • ۰:۱۶", src: "./03-ambient-chords.mp3" }
+    ];
+
+    let currentIndex = 0;
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const seekBar = document.getElementById("seekBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+    const trackTitle = document.getElementById("trackTitle");
+    const statusHint = document.getElementById("statusHint");
+    const playlistEl = document.getElementById("playlist");
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = "";
+      tracks.forEach((t, i) => {
+        const li = document.createElement("li");
+        if (i === currentIndex) li.classList.add("active");
+        li.innerHTML = `
+          <div class="item-left">
+            <span class="num">${i + 1}</span>
+            <span class="item-name">${t.title}</span>
+          </div>
+          <span class="item-tag">${t.tag}</span>
+        `;
+        li.addEventListener("click", () => loadTrack(i, true));
+        playlistEl.appendChild(li);
+      });
+    }
+
+    function loadTrack(index, shouldPlay) {
+      currentIndex = (index + tracks.length) % tracks.length;
+      audio.src = tracks[currentIndex].src;
+      trackTitle.textContent = `${currentIndex + 1}. ${tracks[currentIndex].title}`;
+      seekBar.value = 0;
+      curTime.textContent = "0:00";
+      renderPlaylist();
+      if (shouldPlay) {
+        audio.play().then(() => {
+          playBtn.textContent = "⏸";
+          statusHint.textContent = "";
+        }).catch(() => {
+          playBtn.textContent = "▶";
+          statusHint.textContent = "برای شروع پخش، دکمه پخش را لمس کنید.";
+        });
+      }
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = "⏸";
+          statusHint.textContent = "";
+        }).catch(() => {
+          statusHint.textContent = "لطفاً دوباره دکمه پخش را بزنید.";
+        });
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶";
+      }
+    });
+
+    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, true));
+    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, true));
+
+    audio.addEventListener("ended", () => {
+      if (currentIndex < tracks.length - 1) {
+        loadTrack(currentIndex + 1, true);
+      } else {
+        loadTrack(0, false);
+        playBtn.textContent = "▶";
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+        curTime.textContent = fmt(audio.currentTime);
+        durTime.textContent = fmt(audio.duration);
+      }
+    });
+
+    seekBar.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+
+    // Load first track and attempt autoplay (browsers may require 1 tap)
+    loadTrack(0, true);
+  </script>
+</body>
+</html>
